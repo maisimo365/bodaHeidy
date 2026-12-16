@@ -1,1 +1,62 @@
 @import "tailwindcss";
+
+:root {
+  /* Papel y fondos cálidos */
+  --color-ivory: #faf6eb;
+  --color-cream: #f4ecda;
+  --color-parchment: #f1dfb9;
+  --color-champagne: #e3cea0;
+
+  /* Azules profundos y empolvados */
+  --color-navy-deep: #0f2647;
+  --color-navy: #152c43;
+  --color-navy-soft: #262c46;
+  --color-dusty-blue: #5b7898;
+  --color-powder-blue: #8ba3bc;
+
+  /* Dorados champán y oro antiguo */
+  --color-gold-light: #dec186;
+  --color-gold: #c6a671;
+  --color-gold-muted: #c6ad7d;
+  --color-gold-warm: #b3945a;
+  --color-gold-bronze: #a1834d;
+  --color-gold-deep: #876b3c;
+
+  /* Verdes botánicos */
+  --color-sage-deep: #4e6151;
+  --color-sage: #748269;
+}
+
+@theme inline {
+  --color-ivory: var(--color-ivory);
+  --color-cream: var(--color-cream);
+  --color-parchment: var(--color-parchment);
+  --color-champagne: var(--color-champagne);
+
+  --color-navy-deep: var(--color-navy-deep);
+  --color-navy: var(--color-navy);
+  --color-navy-soft: var(--color-navy-soft);
+  --color-dusty-blue: var(--color-dusty-blue);
+  --color-powder-blue: var(--color-powder-blue);
+
+  --color-gold-light: var(--color-gold-light);
+  --color-gold: var(--color-gold);
+  --color-gold-muted: var(--color-gold-muted);
+  --color-gold-warm: var(--color-gold-warm);
+  --color-gold-bronze: var(--color-gold-bronze);
+  --color-gold-deep: var(--color-gold-deep);
+
+  --color-sage-deep: var(--color-sage-deep);
+  --color-sage: var(--color-sage);
+}
+
+html,
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-navy);
+}
+
+::selection {
+  background-color: var(--color-gold-light);
+  color: var(--color-navy-deep);
+}

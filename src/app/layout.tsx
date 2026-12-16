@@ -25,7 +25,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={inter.className}>
-      <body className="antialiased">{children}</body>
+      <body className="min-h-screen bg-ivory text-navy antialiased">
+        {children}
+      </body>
     </html>
   );
 }

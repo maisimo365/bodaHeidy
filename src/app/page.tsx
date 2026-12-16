@@ -1,3 +1,5 @@
+import { InvitationCanvas } from "@/components/InvitationCanvas";
+
 export default function HomePage() {
-  return <main className="min-h-screen" />;
+  return <InvitationCanvas />;
 }
