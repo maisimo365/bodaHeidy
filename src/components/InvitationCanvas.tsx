@@ -5,8 +5,37 @@ export function InvitationCanvas() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(21,44,67,0.08),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(15,38,71,0.08),transparent_42%),radial-gradient(circle_at_center,rgba(241,223,185,0.35),transparent_70%)]"
       />
+
+      {/* Tarjeta de invitación digital con doble frame dorado */}
       <section className="relative min-h-[calc(100vh-2rem)] w-full max-w-2xl border border-gold/65 bg-ivory/95 p-2.5 shadow-[0_20px_60px_-20px_rgba(15,38,71,0.18)] sm:min-h-[calc(100vh-4rem)] sm:p-3.5">
-        <div className="h-full min-h-[calc(100vh-3.5rem)] w-full border border-gold-light/60 bg-[linear-gradient(180deg,rgba(250,246,235,0.98)_0%,rgba(244,236,218,0.55)_50%,rgba(250,246,235,0.98)_100%)] sm:min-h-[calc(100vh-5.75rem)]" />
+        <div className="flex h-full min-h-[calc(100vh-3.5rem)] w-full flex-col items-center border border-gold-light/60 bg-[linear-gradient(180deg,rgba(250,246,235,0.98)_0%,rgba(244,236,218,0.55)_50%,rgba(250,246,235,0.98)_100%)] px-6 py-14 text-center sm:min-h-[calc(100vh-5.75rem)] sm:px-12 sm:py-20">
+          <header className="flex max-w-md flex-col items-center">
+            <p className="font-serif text-xs uppercase tracking-[0.22em] text-navy-soft sm:text-sm">
+              Junto con sus familias, están
+              <br />
+              cordialmente invitados
+              <br />a la boda de
+            </p>
+
+            <h1 className="mt-8 flex flex-col items-center text-navy sm:mt-10">
+              <span className="font-script text-7xl leading-none sm:text-8xl">
+                Heidy
+              </span>
+
+              <span className="my-2 flex items-center gap-4 sm:my-3">
+                <span className="h-px w-12 bg-gold sm:w-16" aria-hidden="true" />
+                <span className="font-serif text-sm uppercase tracking-[0.2em] text-navy-soft sm:text-base">
+                  Y
+                </span>
+                <span className="h-px w-12 bg-gold sm:w-16" aria-hidden="true" />
+              </span>
+
+              <span className="font-script text-7xl leading-none sm:text-8xl">
+                Edwin
+              </span>
+            </h1>
+          </header>
+        </div>
       </section>
     </main>
   );
