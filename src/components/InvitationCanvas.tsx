@@ -47,6 +47,35 @@ export function InvitationCanvas() {
               <cite className="not-italic">Sant. 1:4</cite>
             </div>
           </blockquote>
+
+          <div
+            aria-label="Sábado 23 de enero de 2027 a las 5:00 PM"
+            className="mt-10 grid w-full max-w-md grid-cols-[1fr_auto_1fr] items-center gap-4 font-serif text-navy-soft sm:mt-12 sm:gap-6"
+          >
+            <div className="flex flex-col items-center">
+              <span className="h-px w-full bg-gold" aria-hidden="true" />
+              <span className="py-2.5 text-xs uppercase tracking-[0.18em] sm:text-sm">
+                SABADO
+              </span>
+              <span className="h-px w-full bg-gold" aria-hidden="true" />
+            </div>
+
+            <div className="flex flex-col items-center border-x border-gold px-5 py-0.5 sm:px-7">
+              <span className="text-xs tracking-[0.12em] sm:text-sm">Enero</span>
+              <span className="my-0.5 text-4xl leading-none text-navy sm:text-5xl">
+                23
+              </span>
+              <span className="text-xs tracking-[0.15em] sm:text-sm">2027</span>
+            </div>
+
+            <div className="flex flex-col items-center">
+              <span className="h-px w-full bg-gold" aria-hidden="true" />
+              <span className="py-2.5 text-xs tracking-[0.14em] sm:text-sm">
+                5:00 PM
+              </span>
+              <span className="h-px w-full bg-gold" aria-hidden="true" />
+            </div>
+          </div>
         </div>
       </section>
     </main>
