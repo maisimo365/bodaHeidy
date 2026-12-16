@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { WeddingCountdown } from "./WeddingCountdown";
 
 export function InvitationCanvas() {
   return (
@@ -47,7 +48,9 @@ export function InvitationCanvas() {
             </h1>
           </header>
 
-          <blockquote className="relative z-10 mt-8 w-full max-w-md text-left font-serif text-[10px] leading-relaxed tracking-[0.04em] text-navy-soft sm:mt-12 sm:text-sm sm:tracking-[0.06em]">
+          <WeddingCountdown />
+
+          <blockquote className="relative z-10 mt-6 w-full max-w-md text-left font-serif text-[10px] leading-relaxed tracking-[0.04em] text-navy-soft sm:mt-10 sm:text-sm sm:tracking-[0.06em]">
             <p className="uppercase">
               Porque la paciencia en el amor completa
               <br />
