@@ -35,6 +35,18 @@ export function InvitationCanvas() {
               </span>
             </h1>
           </header>
+
+          <blockquote className="mt-10 w-full max-w-md text-left font-serif text-xs leading-relaxed tracking-[0.06em] text-navy-soft sm:mt-12 sm:text-sm">
+            <p className="uppercase">
+              Porque la paciencia en el amor completa
+              <br />
+              nuestra obra y no hace
+            </p>
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="uppercase">Íntegros y firmes</span>
+              <cite className="not-italic">Sant. 1:4</cite>
+            </div>
+          </blockquote>
         </div>
       </section>
     </main>
