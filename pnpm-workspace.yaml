@@ -7,3 +7,11 @@ minimumReleaseAgeExclude:
   - "@aws-cdk/*"
   - "@smithy/*"
   - "immer"
+
+onlyBuiltDependencies:
+  - "@aws-amplify/hosting"
+  - "@parcel/watcher"
+  - "esbuild"
+
+ignoredBuiltDependencies:
+  - "core-js"
