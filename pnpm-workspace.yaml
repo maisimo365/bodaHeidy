@@ -1,5 +1,9 @@
 packages:
   - "."
 
+minimumReleaseAge: 0
 minimumReleaseAgeExclude:
   - "@aws-sdk/*"
+  - "@aws-cdk/*"
+  - "@smithy/*"
+  - "immer"
