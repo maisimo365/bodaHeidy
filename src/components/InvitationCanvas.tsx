@@ -1,9 +1,14 @@
+import { ExternalLink, MapPin } from "lucide-react";
 import Image from "next/image";
 import { WeddingCountdown } from "./WeddingCountdown";
 
+const VENUE_MAPS_URL = "https://maps.app.goo.gl/ydVAjsmFFu4hZBJZ9";
+const VENUE_EMBED_URL =
+  "https://www.google.com/maps?q=-17.3550541,-66.2126147&z=16&output=embed";
+
 export function InvitationCanvas() {
   return (
-    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-ivory p-4 text-navy sm:p-8">
+    <main className="relative flex min-h-dvh items-center justify-center overflow-x-hidden bg-ivory p-4 text-navy sm:p-8">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(21,44,67,0.08),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(15,38,71,0.08),transparent_42%),radial-gradient(circle_at_center,rgba(241,223,185,0.35),transparent_70%)]"
@@ -152,6 +157,44 @@ export function InvitationCanvas() {
             </svg>
             <span className="h-px w-10 bg-gold sm:w-14" />
           </div>
+
+          {/* Ubicación del evento dentro de la misma tarjeta */}
+          <section
+            aria-label="Ubicación de la recepción"
+            className="relative z-10 mt-8 flex w-full max-w-md flex-col items-center text-center sm:mt-10"
+          >
+            <div className="flex items-center gap-2 text-gold-warm">
+              <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <p className="font-serif text-[10px] uppercase tracking-[0.2em] text-navy-soft sm:text-xs">
+                Lugar del evento
+              </p>
+            </div>
+
+            <h2 className="mt-1.5 font-serif text-lg font-medium tracking-[0.04em] text-navy sm:text-xl">
+              Hacienda Emma - Salón de Eventos
+            </h2>
+
+            <div className="mt-4 w-full overflow-hidden border border-gold/55 bg-cream/40 shadow-sm">
+              <iframe
+                title="Mapa de ubicación - Hacienda Emma Salón de Eventos"
+                src={VENUE_EMBED_URL}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="h-56 w-full border-0 sm:h-64"
+              />
+            </div>
+
+            <a
+              href={VENUE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 border border-gold bg-ivory/90 px-4 py-2 font-serif text-[11px] uppercase tracking-[0.16em] text-navy transition-colors hover:bg-cream sm:text-xs"
+            >
+              <span>Abrir en Google Maps</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </section>
         </div>
       </section>
     </main>
