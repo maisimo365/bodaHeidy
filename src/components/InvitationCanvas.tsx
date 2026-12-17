@@ -11,6 +11,24 @@ export function InvitationCanvas() {
 
       {/* Tarjeta de invitación digital con doble frame dorado */}
       <section className="relative w-full max-w-2xl border border-gold/65 bg-ivory/95 p-2 shadow-[0_20px_60px_-20px_rgba(15,38,71,0.18)] sm:p-3.5">
+        <Image
+          src="/flores.png"
+          alt=""
+          width={369}
+          height={510}
+          aria-hidden="true"
+          priority
+          className="pointer-events-none absolute top-0 left-0 z-20 h-auto w-72 select-none mix-blend-multiply sm:w-[28rem] md:w-[32rem]"
+        />
+        <Image
+          src="/flores.png"
+          alt=""
+          width={369}
+          height={510}
+          aria-hidden="true"
+          priority
+          className="pointer-events-none absolute right-0 bottom-0 z-20 h-auto w-72 rotate-180 select-none mix-blend-multiply sm:w-[28rem] md:w-[32rem]"
+        />
         <div className="relative flex w-full flex-col items-center justify-center overflow-hidden border border-gold-light/60 bg-[linear-gradient(180deg,rgba(250,246,235,0.98)_0%,rgba(244,236,218,0.55)_50%,rgba(250,246,235,0.98)_100%)] px-5 py-12 text-center sm:px-12 sm:py-20">
           <Image
             src="/provisional.webp"
@@ -89,6 +107,50 @@ export function InvitationCanvas() {
               </span>
               <span className="h-px w-full bg-gold" aria-hidden="true" />
             </div>
+          </div>
+
+          <section
+            aria-label="Padres de los novios"
+            className="relative z-10 mt-8 grid w-full max-w-md grid-cols-2 gap-4 text-center font-serif sm:mt-11 sm:gap-8"
+          >
+            <div>
+              <h2 className="text-[10px] uppercase tracking-[0.14em] text-gold-warm sm:text-xs sm:tracking-[0.16em]">
+                Padres de la novia
+              </h2>
+              <div className="mt-2 space-y-1 text-[11px] leading-snug text-navy-soft sm:mt-2.5 sm:text-sm sm:leading-relaxed">
+                <p>
+                  Concepción Edwin Romero
+                  <br />
+                  Donaire
+                </p>
+                <p>Aurelia Menacho Avillo</p>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-[10px] uppercase tracking-[0.14em] text-gold-warm sm:text-xs sm:tracking-[0.16em]">
+                Padres del novio
+              </h2>
+              <div className="mt-2 space-y-1 text-[11px] leading-snug text-navy-soft sm:mt-2.5 sm:text-sm sm:leading-relaxed">
+                <p>Benedicto Blanco Mamani</p>
+                <p>Emiliana Villca Alarcón</p>
+              </div>
+            </div>
+          </section>
+
+          <div
+            aria-hidden="true"
+            className="relative z-10 mt-8 flex items-center justify-center gap-3 sm:mt-10 sm:gap-4"
+          >
+            <span className="h-px w-10 bg-gold sm:w-14" />
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              className="h-5 w-5 text-gold-muted sm:h-6 sm:w-6"
+            >
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span className="h-px w-10 bg-gold sm:w-14" />
           </div>
         </div>
       </section>
