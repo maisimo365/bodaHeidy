@@ -30,26 +30,52 @@ export function InvitationCanvas() {
       />
 
       {/* Tarjeta de invitación digital con doble frame dorado */}
-      <section className="relative w-full max-w-2xl border border-gold/65 bg-ivory/95 p-2 shadow-[0_20px_60px_-20px_rgba(15,38,71,0.18)] sm:p-3.5">
+      <section className="relative w-full max-w-2xl @container bg-ivory/95 shadow-[0_20px_60px_-20px_rgba(15,38,71,0.18)]">
+        {/* Mesa principal de xd.vectorcraft. Las esquinas escalan con el ancho. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 text-gold">
+          <svg
+            viewBox="0 0 368.5 46"
+            className="absolute top-0 w-full"
+            fill="none"
+            stroke="currentColor"
+          >
+            <path d="M79.46 19.84H331.65C331.65 29.24 339.27 36.85 348.66 36.85V46" />
+            <path opacity=".7" d="M176.77 15.59H315.66 M338.41 27.44C341.43 31.51 345.23 32.6 350.07 32.6 M352.91 45.32V46" />
+          </svg>
+          <svg
+            viewBox="0 475 368.5 35.24"
+            className="absolute bottom-0 w-full"
+            fill="none"
+            stroke="currentColor"
+          >
+            <path d="M196.67 488.46H35.59C35.59 481.71 30.22 476.24 23.61 476.24V475" />
+            <path opacity=".7" d="M186.14 493.72H32.6V492.71 M30.51 487.93C29.75 483.78 25.42 480.6 20.19 480.6H16.71V475" />
+          </svg>
+          {/* Una unidad del dibujo equivale a 100 / 368.5 unidades cqw. */}
+          <span className="absolute top-[12.48cqw] right-[5.25%] bottom-[50.41%] w-[0.2714%] bg-current" />
+          <span className="absolute top-[12.48cqw] right-[4.095%] bottom-[50.41%] w-[0.2714%] bg-gradient-to-b from-gold/70 to-transparent" />
+          <span className="absolute top-[44.43%] bottom-[9.55cqw] left-[6.27%] w-[0.2714%] bg-current" />
+          <span className="absolute top-[47.49%] bottom-[9.55cqw] left-[4.4%] w-[0.2714%] bg-gradient-to-t from-gold/70 to-transparent" />
+        </div>
         <Image
-          src="/flores.png"
+          src="/flores-corner.png"
           alt=""
           width={369}
           height={510}
           aria-hidden="true"
           priority
-          className="pointer-events-none absolute top-0 left-0 z-20 h-auto w-72 select-none mix-blend-multiply sm:w-[28rem] md:w-[32rem]"
+          className="pointer-events-none absolute top-0 left-0 z-20 h-auto w-72 select-none sm:w-[28rem] md:w-[32rem]"
         />
         <Image
-          src="/flores.png"
+          src="/flores-corner.png"
           alt=""
           width={369}
           height={510}
           aria-hidden="true"
           priority
-          className="pointer-events-none absolute right-0 bottom-0 z-20 h-auto w-72 rotate-180 select-none mix-blend-multiply sm:w-[28rem] md:w-[32rem]"
+          className="pointer-events-none absolute right-0 bottom-0 z-20 h-auto w-72 rotate-180 select-none sm:w-[28rem] md:w-[32rem]"
         />
-        <div className="relative flex w-full flex-col items-center justify-center overflow-hidden border border-gold-light/60 bg-[linear-gradient(180deg,rgba(250,246,235,0.98)_0%,rgba(244,236,218,0.55)_50%,rgba(250,246,235,0.98)_100%)] px-5 py-12 text-center sm:px-12 sm:py-20">
+        <div className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[linear-gradient(180deg,rgba(250,246,235,0.98)_0%,rgba(244,236,218,0.55)_50%,rgba(250,246,235,0.98)_100%)] px-[9%] py-[max(3.625rem,14cqw)] text-center">
           <Image
             src="/provisional.webp"
             alt=""
