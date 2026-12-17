@@ -8,10 +8,8 @@ minimumReleaseAgeExclude:
   - "@smithy/*"
   - "immer"
 
-onlyBuiltDependencies:
-  - "@aws-amplify/hosting"
-  - "@parcel/watcher"
-  - "esbuild"
-
-ignoredBuiltDependencies:
-  - "core-js"
+allowBuilds:
+  "@aws-amplify/hosting": true
+  "@parcel/watcher": true
+  esbuild: true
+  core-js: false
