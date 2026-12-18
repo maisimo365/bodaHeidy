@@ -89,7 +89,9 @@ export async function POST(request: Request) {
 
   const parsedPases = Number(body?.pases);
   const pases =
-    Number.isInteger(parsedPases) && parsedPases >= 1 ? parsedPases : 1;
+    Number.isInteger(parsedPases) && parsedPases >= 1
+      ? Math.min(15, parsedPases)
+      : 1;
 
   const baseSlug = slugifyNombre(nombre);
 

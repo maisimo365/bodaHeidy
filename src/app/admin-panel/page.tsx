@@ -167,15 +167,19 @@ export default function AdminPanelPage() {
                   <span className="font-serif text-xs uppercase tracking-[0.15em] text-navy-soft">
                     Pases
                   </span>
-                  <input
-                    type="number"
-                    min={1}
+                  <select
                     value={pases}
-                    onChange={(e) =>
-                      setPases(Math.max(1, Number(e.target.value) || 1))
-                    }
+                    onChange={(e) => setPases(Number(e.target.value))}
                     className="border border-gold/55 bg-ivory px-3 py-2 font-serif text-sm tabular-nums text-navy focus:border-gold-deep focus:outline-none"
-                  />
+                  >
+                    {Array.from({ length: 15 }, (_, index) => index + 1).map(
+                      (count) => (
+                        <option key={count} value={count}>
+                          {count} {count === 1 ? "pase" : "pases"}
+                        </option>
+                      )
+                    )}
+                  </select>
                 </label>
               </div>
 
