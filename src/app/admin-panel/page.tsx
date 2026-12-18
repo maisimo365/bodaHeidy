@@ -83,6 +83,15 @@ export default function AdminPanelPage() {
             </h1>
           </header>
 
+          <div className="mb-4 flex justify-end">
+            <button
+              type="button"
+              className="border border-gold bg-ivory/90 px-4 py-2 font-serif text-xs uppercase tracking-[0.16em] text-navy transition-colors hover:bg-cream sm:text-sm"
+            >
+              Nuevo Invitado
+            </button>
+          </div>
+
           {error && (
             <p className="mb-6 border border-navy/25 bg-cream/70 p-3 text-center font-serif text-sm text-navy">
               {error}
