@@ -1,8 +1,10 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { Check, Link2, Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+
+const INVITATION_BASE_URL = "https://edwinyheidy.amplify.app";
 
 interface Invitado {
   id: number;
@@ -22,6 +24,7 @@ export default function AdminPanelPage() {
   const [pases, setPases] = useState(1);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<number | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -106,6 +109,20 @@ export default function AdminPanelPage() {
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleCopyLink = async (id: number, slug: string) => {
+    const cleanSlug = slug.replace(/^\/+/, "");
+    const baseUrl =
+      typeof window !== "undefined"
+        ? window.location.origin
+        : INVITATION_BASE_URL;
+    const fullUrl = `${baseUrl}/${cleanSlug}`;
+    await navigator.clipboard.writeText(fullUrl);
+    setCopiedId(id);
+    setTimeout(() => {
+      setCopiedId((prev) => (prev === id ? null : prev));
+    }, 1500);
   };
 
   return (
@@ -272,12 +289,14 @@ export default function AdminPanelPage() {
                     <th className="px-5 py-4 font-medium">Nombre</th>
                     <th className="px-5 py-4 text-center font-medium">Pases</th>
                     <th className="px-5 py-4 font-medium">Asistencia</th>
+                    <th className="px-5 py-4 text-right font-medium">Enlace</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gold-light/45">
                   {invitados.map((invitado, index) => {
                     const status = invitado.asistencia ?? "PENDIENTE";
                     const pasesCount = invitado.pases ?? 1;
+                    const isCopied = copiedId === invitado.id;
                     const dotColor =
                       status === "CONFIRMADO"
                         ? "bg-sage"
@@ -307,6 +326,33 @@ export default function AdminPanelPage() {
                             />
                             {status}
                           </span>
+                        </td>
+                        <td className="px-5 py-3.5 text-right">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void handleCopyLink(invitado.id, invitado.slug)
+                            }
+                            title={`Copiar enlace /${invitado.slug}`}
+                            className={`inline-flex items-center gap-1.5 border px-3 py-1.5 font-serif text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                              isCopied
+                                ? "border-sage bg-sage/15 text-sage-deep"
+                                : "border-navy/35 bg-white/80 text-navy hover:bg-navy hover:text-ivory"
+                            }`}
+                          >
+                            {isCopied ? (
+                              <Check
+                                className="h-3.5 w-3.5"
+                                aria-hidden="true"
+                              />
+                            ) : (
+                              <Link2
+                                className="h-3.5 w-3.5"
+                                aria-hidden="true"
+                              />
+                            )}
+                            <span>{isCopied ? "Copiado" : "Copiar link"}</span>
+                          </button>
                         </td>
                       </tr>
                     );
