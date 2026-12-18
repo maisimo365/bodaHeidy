@@ -1,6 +1,7 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 interface Invitado {
@@ -114,31 +115,52 @@ export default function AdminPanelPage() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(21,44,67,0.08),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(15,38,71,0.08),transparent_42%),radial-gradient(circle_at_center,rgba(241,223,185,0.35),transparent_70%)]"
       />
 
-      {/* Marco doble dorado consistente con la invitación principal */}
-      <section className="relative w-full max-w-5xl border border-gold/65 bg-ivory/95 p-2 shadow-[0_20px_60px_-20px_rgba(15,38,71,0.18)] sm:p-3.5">
-        <div className="relative border border-gold-light/60 bg-[linear-gradient(180deg,rgba(250,246,235,0.98)_0%,rgba(244,236,218,0.55)_50%,rgba(250,246,235,0.98)_100%)] px-4 py-8 sm:px-10 sm:py-12">
+      {/* Tarjeta con fondo marfil, flores en esquinas y acentos en azul marino */}
+      <section className="relative w-full max-w-5xl overflow-hidden border border-gold/65 bg-ivory/95 p-2 shadow-[0_20px_60px_-20px_rgba(15,38,71,0.22)] sm:p-3.5">
+        <div className="relative z-20 border border-gold-light/60 bg-[linear-gradient(180deg,rgba(250,246,235,0.94)_0%,rgba(244,236,218,0.5)_50%,rgba(250,246,235,0.94)_100%)] px-4 py-10 sm:px-12 sm:py-14">
           <header className="mb-8 flex flex-col items-center text-center">
             <p className="font-script text-4xl leading-none text-navy sm:text-5xl">
               Heidy &amp; Edwin
             </p>
             <div className="my-3 flex items-center gap-3">
-              <span className="h-px w-10 bg-gold sm:w-14" aria-hidden="true" />
-              <span className="font-serif text-[10px] uppercase tracking-[0.22em] text-gold-warm sm:text-xs">
+              <span
+                className="h-px w-10 bg-gold sm:w-14"
+                aria-hidden="true"
+              />
+              <span className="font-serif text-[10px] uppercase tracking-[0.22em] text-dusty-blue sm:text-xs">
                 Lista oficial
               </span>
-              <span className="h-px w-10 bg-gold sm:w-14" aria-hidden="true" />
+              <span
+                className="h-px w-10 bg-gold sm:w-14"
+                aria-hidden="true"
+              />
             </div>
             <h1 className="font-serif text-2xl font-medium tracking-[0.04em] text-navy sm:text-3xl">
               Vista de invitados
             </h1>
           </header>
 
-          <div className="mb-4 flex justify-end">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-y border-gold/45 py-2.5">
+            <div className="flex flex-wrap items-center gap-4 font-serif text-xs uppercase tracking-[0.14em] text-navy-soft sm:gap-6">
+              <span>
+                Invitados:{" "}
+                <strong className="font-semibold text-navy tabular-nums">
+                  {invitados.length}
+                </strong>
+              </span>
+              <span>
+                Total pases:{" "}
+                <strong className="font-semibold text-navy tabular-nums">
+                  {invitados.reduce((acc, item) => acc + (item.pases ?? 1), 0)}
+                </strong>
+              </span>
+            </div>
+
             <button
               type="button"
               onClick={() => setShowForm((prev) => !prev)}
               aria-expanded={showForm}
-              className="border border-gold bg-ivory/90 px-4 py-2 font-serif text-xs uppercase tracking-[0.16em] text-navy transition-colors hover:bg-cream sm:text-sm"
+              className="border border-navy bg-navy px-4 py-2 font-serif text-xs uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-navy-deep sm:text-sm"
             >
               Nuevo Invitado
             </button>
@@ -147,7 +169,7 @@ export default function AdminPanelPage() {
           {showForm && (
             <form
               onSubmit={(e) => void handleCreateInvitado(e)}
-              className="mb-6 border border-gold/55 bg-cream/40 p-4 sm:p-5"
+              className="mb-6 border border-powder-blue/65 bg-powder-blue/10 p-4 sm:p-5"
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="flex flex-col gap-1.5 text-left">
@@ -160,7 +182,7 @@ export default function AdminPanelPage() {
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
                     placeholder="Nombre del invitado"
-                    className="border border-gold/55 bg-ivory px-3 py-2 font-serif text-sm text-navy placeholder:text-navy-soft/45 focus:border-gold-deep focus:outline-none"
+                    className="border border-powder-blue/70 bg-white px-3 py-2 font-serif text-sm text-navy placeholder:text-dusty-blue/70 focus:border-navy focus:outline-none"
                   />
                 </label>
 
@@ -171,7 +193,7 @@ export default function AdminPanelPage() {
                   <select
                     value={pases}
                     onChange={(e) => setPases(Number(e.target.value))}
-                    className="border border-gold/55 bg-ivory px-3 py-2 font-serif text-sm tabular-nums text-navy focus:border-gold-deep focus:outline-none"
+                    className="border border-powder-blue/70 bg-white px-3 py-2 font-serif text-sm tabular-nums text-navy focus:border-navy focus:outline-none"
                   >
                     {Array.from({ length: 15 }, (_, index) => index + 1).map(
                       (count) => (
@@ -198,14 +220,14 @@ export default function AdminPanelPage() {
                     setFormError(null);
                     setShowForm(false);
                   }}
-                  className="border border-gold/45 bg-ivory px-4 py-1.5 font-serif text-xs uppercase tracking-[0.14em] text-navy-soft transition-colors hover:bg-cream disabled:opacity-50"
+                  className="border border-powder-blue bg-white px-4 py-1.5 font-serif text-xs uppercase tracking-[0.14em] text-navy-soft transition-colors hover:bg-powder-blue/15 disabled:opacity-50"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 border border-gold bg-navy px-4 py-1.5 font-serif text-xs uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-navy-deep disabled:opacity-50"
+                  className="inline-flex items-center gap-2 border border-navy bg-navy px-4 py-1.5 font-serif text-xs uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-navy-deep disabled:opacity-50"
                 >
                   {saving && (
                     <Loader2
@@ -220,7 +242,7 @@ export default function AdminPanelPage() {
           )}
 
           {error && (
-            <p className="mb-6 border border-navy/25 bg-cream/70 p-3 text-center font-serif text-sm text-navy">
+            <p className="mb-6 border border-navy/25 bg-powder-blue/15 p-3 text-center font-serif text-sm text-navy">
               {error}
             </p>
           )}
@@ -228,7 +250,7 @@ export default function AdminPanelPage() {
           {loading ? (
             <div className="flex flex-col items-center justify-center gap-3 py-10">
               <Loader2
-                className="h-7 w-7 animate-spin text-gold-warm"
+                className="h-7 w-7 animate-spin text-navy"
                 aria-hidden="true"
               />
               <p className="font-serif text-sm tracking-[0.08em] text-navy-soft">
@@ -240,35 +262,51 @@ export default function AdminPanelPage() {
               No hay invitados registrados.
             </p>
           ) : (
-            <div className="overflow-x-auto border border-gold/55 bg-ivory/80">
+            <div className="overflow-x-auto border border-gold/60 bg-ivory/90 shadow-[0_12px_36px_-18px_rgba(15,38,71,0.18)]">
               <table className="w-full border-collapse text-left text-sm">
-                <thead className="border-b border-gold/55 bg-cream/65 font-serif text-xs uppercase tracking-[0.15em] text-navy-soft">
+                <thead className="border-b-2 border-gold/70 bg-navy font-serif text-xs uppercase tracking-[0.16em] text-ivory">
                   <tr>
-                    <th className="w-12 px-4 py-3.5 font-medium">#</th>
-                    <th className="px-4 py-3.5 font-medium">Nombre</th>
-                    <th className="px-4 py-3.5 font-medium">Pases</th>
-                    <th className="px-4 py-3.5 font-medium">Asistencia</th>
+                    <th className="w-14 px-5 py-4 text-center font-medium">
+                      #
+                    </th>
+                    <th className="px-5 py-4 font-medium">Nombre</th>
+                    <th className="px-5 py-4 text-center font-medium">Pases</th>
+                    <th className="px-5 py-4 font-medium">Asistencia</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gold-light/45">
                   {invitados.map((invitado, index) => {
                     const status = invitado.asistencia ?? "PENDIENTE";
+                    const pasesCount = invitado.pases ?? 1;
+                    const dotColor =
+                      status === "CONFIRMADO"
+                        ? "bg-sage"
+                        : status === "RECHAZADO"
+                          ? "bg-navy-soft/60"
+                          : "bg-gold";
+
                     return (
                       <tr
                         key={invitado.id}
-                        className="transition-colors hover:bg-cream/45"
+                        className="transition-colors even:bg-cream/30 hover:bg-powder-blue/15"
                       >
-                        <td className="px-4 py-3 font-serif text-sm tabular-nums text-navy-soft/80">
+                        <td className="px-5 py-3.5 text-center font-serif text-sm tabular-nums text-dusty-blue">
                           {index + 1}
                         </td>
-                        <td className="px-4 py-3 font-serif text-base font-medium text-navy">
+                        <td className="px-5 py-3.5 font-serif text-base font-medium text-navy">
                           {invitado.nombre}
                         </td>
-                        <td className="px-4 py-3 font-serif text-base tabular-nums text-navy">
-                          {invitado.pases ?? 1}
+                        <td className="px-5 py-3.5 text-center font-serif text-sm tabular-nums text-navy-soft">
+                          {pasesCount} {pasesCount === 1 ? "pase" : "pases"}
                         </td>
-                        <td className="px-4 py-3 font-serif text-xs uppercase tracking-[0.14em] text-navy-soft">
-                          {status}
+                        <td className="px-5 py-3.5 font-serif text-xs uppercase tracking-[0.15em] text-navy-soft">
+                          <span className="inline-flex items-center gap-2">
+                            <span
+                              className={`h-2 w-2 rounded-full ${dotColor}`}
+                              aria-hidden="true"
+                            />
+                            {status}
+                          </span>
                         </td>
                       </tr>
                     );
@@ -278,6 +316,28 @@ export default function AdminPanelPage() {
             </div>
           )}
         </div>
+
+        {/* Arreglo floral superior izquierdo */}
+        <Image
+          src="/flores.png"
+          alt=""
+          width={360}
+          height={480}
+          aria-hidden="true"
+          priority
+          className="pointer-events-none absolute top-0 left-0 z-10 h-auto w-36 object-contain object-left-top opacity-90 sm:w-64"
+        />
+
+        {/* Arreglo floral inferior derecho */}
+        <Image
+          src="/flores.png"
+          alt=""
+          width={360}
+          height={480}
+          aria-hidden="true"
+          priority
+          className="pointer-events-none absolute right-0 bottom-0 z-10 h-auto w-36 rotate-180 object-contain object-left-top opacity-90 sm:w-64"
+        />
       </section>
     </main>
   );
