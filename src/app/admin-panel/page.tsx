@@ -103,10 +103,8 @@ export default function AdminPanelPage() {
                 <thead className="border-b border-gold/55 bg-cream/65 font-serif text-xs uppercase tracking-[0.15em] text-navy-soft">
                   <tr>
                     <th className="px-4 py-3.5 font-medium">Nombre</th>
-                    <th className="px-4 py-3.5 font-medium">Slug</th>
                     <th className="px-4 py-3.5 font-medium">Pases</th>
                     <th className="px-4 py-3.5 font-medium">Asistencia</th>
-                    <th className="px-4 py-3.5 font-medium">Mensaje</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gold-light/45">
@@ -120,17 +118,11 @@ export default function AdminPanelPage() {
                         <td className="px-4 py-3 font-serif text-base font-medium text-navy">
                           {invitado.nombre}
                         </td>
-                        <td className="px-4 py-3 font-mono text-xs text-navy-soft/80">
-                          {invitado.slug}
-                        </td>
                         <td className="px-4 py-3 font-serif text-base tabular-nums text-navy">
                           {invitado.pases ?? 1}
                         </td>
                         <td className="px-4 py-3 font-serif text-xs uppercase tracking-[0.14em] text-navy-soft">
                           {status}
-                        </td>
-                        <td className="px-4 py-3 font-serif text-sm text-navy-soft">
-                          {invitado.mensaje ?? "—"}
                         </td>
                       </tr>
                     );
