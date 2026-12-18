@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { InvitationCanvas } from "@/components/InvitationCanvas";
-import { getGuestBySlug } from "@/data/invitation";
+import { InvitationEnvelope } from "@/components/InvitationEnvelope";
+import { getInvitadoBySlug } from "@/lib/invitados";
+
+export const dynamic = "force-dynamic";
 
 interface GuestPageProps {
   params: Promise<{ guest: string }>;
@@ -10,10 +13,16 @@ export async function generateMetadata({
   params,
 }: GuestPageProps): Promise<Metadata> {
   const { guest: slug } = await params;
-  const guest = getGuestBySlug(slug);
+  const invitado = await getInvitadoBySlug(slug);
 
-  const title = guest?.guestName ?? slug;
-  const description = guest?.message ?? "";
+  const title = invitado
+    ? `Invitación para ${invitado.nombre} | Heidy & Edwin`
+    : "Heidy & Edwin | Invitación de Boda";
+  const description = invitado
+    ? `Invitación especial para ${invitado.nombre} (${invitado.pases ?? 1} ${
+        (invitado.pases ?? 1) === 1 ? "pase" : "pases"
+      }) a la boda de Heidy y Edwin.`
+    : "Junto con sus familias, están cordialmente invitados a la boda de Heidy y Edwin.";
 
   return {
     title,
@@ -28,7 +37,20 @@ export async function generateMetadata({
 }
 
 export default async function GuestPage({ params }: GuestPageProps) {
-  await params;
+  const { guest: slug } = await params;
+  const invitado = await getInvitadoBySlug(slug);
 
-  return <InvitationCanvas />;
+  const guestName = invitado?.nombre;
+  const passes = invitado?.pases ?? undefined;
+
+  return (
+    <InvitationEnvelope guestName={guestName} passes={passes}>
+      <InvitationCanvas
+        slug={invitado?.slug}
+        guestName={guestName}
+        passes={passes}
+        initialAttendance={invitado?.asistencia}
+      />
+    </InvitationEnvelope>
+  );
 }

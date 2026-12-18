@@ -1,5 +1,6 @@
 import { ExternalLink, MapPin } from "lucide-react";
 import Image from "next/image";
+import { RsvpSection } from "./RsvpSection";
 import { WeddingCountdown } from "./WeddingCountdown";
 
 const LOCATIONS = [
@@ -21,7 +22,19 @@ const LOCATIONS = [
   },
 ] as const;
 
-export function InvitationCanvas() {
+interface InvitationCanvasProps {
+  slug?: string;
+  guestName?: string;
+  passes?: number;
+  initialAttendance?: string | null;
+}
+
+export function InvitationCanvas({
+  slug,
+  guestName,
+  passes,
+  initialAttendance,
+}: InvitationCanvasProps = {}) {
   return (
     <main className="relative flex min-h-dvh items-center justify-center overflow-x-hidden bg-ivory p-4 text-navy sm:p-8">
       <div
@@ -86,6 +99,23 @@ export function InvitationCanvas() {
           />
 
           <header className="relative z-10 flex max-w-md flex-col items-center">
+            {guestName && (
+              <div className="mb-5 flex flex-col items-center border-b border-gold/50 pb-4 sm:mb-6">
+                <span className="font-serif text-[10px] uppercase tracking-[0.22em] text-gold-warm sm:text-xs">
+                  Invitación especial para
+                </span>
+                <span className="mt-1 font-serif text-lg font-medium tracking-[0.04em] text-navy sm:text-2xl">
+                  {guestName}
+                </span>
+                {typeof passes === "number" && (
+                  <span className="mt-1 font-serif text-[10px] uppercase tracking-[0.18em] text-navy-soft/85 sm:text-xs">
+                    {passes}{" "}
+                    {passes === 1 ? "pase reservado" : "pases reservados"}
+                  </span>
+                )}
+              </div>
+            )}
+
             <p className="font-serif text-[11px] leading-relaxed uppercase tracking-[0.18em] text-navy-soft sm:text-sm sm:tracking-[0.22em]">
               Junto con sus familias, están
               <br />
@@ -240,6 +270,14 @@ export function InvitationCanvas() {
               </div>
             ))}
           </section>
+
+          {slug && guestName && (
+            <RsvpSection
+              slug={slug}
+              passes={passes}
+              initialAttendance={initialAttendance}
+            />
+          )}
         </div>
       </section>
     </main>
