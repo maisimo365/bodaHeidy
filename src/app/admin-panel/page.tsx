@@ -15,6 +15,11 @@ export default function AdminPanelPage() {
   const [invitados, setInvitados] = useState<Invitado[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showForm, setShowForm] = useState(false);
+  const [nombre, setNombre] = useState("");
+  const [pases, setPases] = useState(1);
+  const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -57,6 +62,50 @@ export default function AdminPanelPage() {
     };
   }, []);
 
+  const handleCreateInvitado = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmedNombre = nombre.trim();
+    if (!trimmedNombre) {
+      setFormError("Ingresa el nombre del invitado.");
+      return;
+    }
+
+    setSaving(true);
+    setFormError(null);
+
+    try {
+      const response = await fetch("/api/invitados", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre: trimmedNombre, pases }),
+      });
+      const payload = (await response.json()) as {
+        invitado?: Invitado;
+        error?: string;
+      };
+
+      if (!response.ok || !payload.invitado) {
+        throw new Error(payload.error ?? "Error al guardar invitado");
+      }
+
+      const created = payload.invitado;
+      setInvitados((prev) =>
+        [...prev, created].sort((a, b) =>
+          a.nombre.localeCompare(b.nombre, "es")
+        )
+      );
+      setNombre("");
+      setPases(1);
+      setShowForm(false);
+    } catch (err) {
+      setFormError(
+        err instanceof Error ? err.message : "Error al guardar invitado"
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
     <main className="relative flex min-h-dvh items-start justify-center overflow-x-hidden bg-ivory p-4 py-8 text-navy sm:p-8 sm:py-12">
       <div
@@ -86,11 +135,78 @@ export default function AdminPanelPage() {
           <div className="mb-4 flex justify-end">
             <button
               type="button"
+              onClick={() => setShowForm((prev) => !prev)}
+              aria-expanded={showForm}
               className="border border-gold bg-ivory/90 px-4 py-2 font-serif text-xs uppercase tracking-[0.16em] text-navy transition-colors hover:bg-cream sm:text-sm"
             >
               Nuevo Invitado
             </button>
           </div>
+
+          {showForm && (
+            <form
+              onSubmit={(e) => void handleCreateInvitado(e)}
+              className="mb-6 border border-gold/55 bg-cream/40 p-4 sm:p-5"
+            >
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <label className="flex flex-col gap-1.5 text-left">
+                  <span className="font-serif text-xs uppercase tracking-[0.15em] text-navy-soft">
+                    Nombre
+                  </span>
+                  <input
+                    type="text"
+                    required
+                    value={nombre}
+                    onChange={(e) => setNombre(e.target.value)}
+                    placeholder="Nombre del invitado"
+                    className="border border-gold/55 bg-ivory px-3 py-2 font-serif text-sm text-navy placeholder:text-navy-soft/45 focus:border-gold-deep focus:outline-none"
+                  />
+                </label>
+
+                <label className="flex flex-col gap-1.5 text-left">
+                  <span className="font-serif text-xs uppercase tracking-[0.15em] text-navy-soft">
+                    Pases
+                  </span>
+                  <input
+                    type="number"
+                    min={1}
+                    value={pases}
+                    onChange={(e) =>
+                      setPases(Math.max(1, Number(e.target.value) || 1))
+                    }
+                    className="border border-gold/55 bg-ivory px-3 py-2 font-serif text-sm tabular-nums text-navy focus:border-gold-deep focus:outline-none"
+                  />
+                </label>
+              </div>
+
+              {formError && (
+                <p className="mt-3 font-serif text-xs text-navy">
+                  {formError}
+                </p>
+              )}
+
+              <div className="mt-4 flex justify-end gap-3">
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => {
+                    setFormError(null);
+                    setShowForm(false);
+                  }}
+                  className="border border-gold/45 bg-ivory px-4 py-1.5 font-serif text-xs uppercase tracking-[0.14em] text-navy-soft transition-colors hover:bg-cream disabled:opacity-50"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="border border-gold bg-navy px-4 py-1.5 font-serif text-xs uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-navy-deep disabled:opacity-50"
+                >
+                  {saving ? "Guardando..." : "Guardar"}
+                </button>
+              </div>
+            </form>
+          )}
 
           {error && (
             <p className="mb-6 border border-navy/25 bg-cream/70 p-3 text-center font-serif text-sm text-navy">
