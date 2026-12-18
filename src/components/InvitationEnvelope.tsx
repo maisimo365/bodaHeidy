@@ -5,6 +5,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 interface InvitationEnvelopeProps {
   children: ReactNode;
+  guestName?: string;
+  passes?: number;
 }
 
 type EnvelopePhase = "closed" | "unsealing" | "rising" | "revealing" | "opened";
@@ -18,7 +20,11 @@ const SPARKLES = [
   { top: "18%", left: "58%", delay: "260ms", size: "h-1.5 w-1.5" },
 ] as const;
 
-export function InvitationEnvelope({ children }: InvitationEnvelopeProps) {
+export function InvitationEnvelope({
+  children,
+  guestName,
+  passes,
+}: InvitationEnvelopeProps) {
   const [phase, setPhase] = useState<EnvelopePhase>("closed");
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
@@ -97,11 +103,16 @@ export function InvitationEnvelope({ children }: InvitationEnvelopeProps) {
         }`}
       >
         <p className="font-serif text-[11px] uppercase tracking-[0.26em] text-gold-warm sm:text-xs">
-          Con la bendición de Dios y nuestras familias
+          {guestName ? "Invitación especial para" : "Con la bendición de Dios y nuestras familias"}
         </p>
         <h1 className="mt-2 font-script text-5xl leading-none text-navy sm:text-6xl">
-          Heidy &amp; Edwin
+          {guestName ?? "Heidy & Edwin"}
         </h1>
+        {guestName && typeof passes === "number" && (
+          <p className="mt-2 font-serif text-[11px] uppercase tracking-[0.2em] text-navy-soft sm:text-xs">
+            Válida por {passes} {passes === 1 ? "pase" : "pases"}
+          </p>
+        )}
       </div>
 
       {/* Sobre interactivo */}
