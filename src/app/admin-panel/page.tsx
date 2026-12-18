@@ -58,55 +58,89 @@ export default function AdminPanelPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-white p-6 text-neutral-900 sm:p-10">
-      <div className="mx-auto max-w-5xl">
-        <h1 className="mb-6 text-2xl font-semibold">Vista de invitados</h1>
+    <main className="relative flex min-h-dvh items-start justify-center overflow-x-hidden bg-ivory p-4 py-8 text-navy sm:p-8 sm:py-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(21,44,67,0.08),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(15,38,71,0.08),transparent_42%),radial-gradient(circle_at_center,rgba(241,223,185,0.35),transparent_70%)]"
+      />
 
-        {error && (
-          <p className="mb-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-            {error}
-          </p>
-        )}
+      {/* Marco doble dorado consistente con la invitación principal */}
+      <section className="relative w-full max-w-5xl border border-gold/65 bg-ivory/95 p-2 shadow-[0_20px_60px_-20px_rgba(15,38,71,0.18)] sm:p-3.5">
+        <div className="relative border border-gold-light/60 bg-[linear-gradient(180deg,rgba(250,246,235,0.98)_0%,rgba(244,236,218,0.55)_50%,rgba(250,246,235,0.98)_100%)] px-4 py-8 sm:px-10 sm:py-12">
+          <header className="mb-8 flex flex-col items-center text-center">
+            <p className="font-script text-4xl leading-none text-navy sm:text-5xl">
+              Heidy &amp; Edwin
+            </p>
+            <div className="my-3 flex items-center gap-3">
+              <span className="h-px w-10 bg-gold sm:w-14" aria-hidden="true" />
+              <span className="font-serif text-[10px] uppercase tracking-[0.22em] text-gold-warm sm:text-xs">
+                Lista oficial
+              </span>
+              <span className="h-px w-10 bg-gold sm:w-14" aria-hidden="true" />
+            </div>
+            <h1 className="font-serif text-2xl font-medium tracking-[0.04em] text-navy sm:text-3xl">
+              Vista de invitados
+            </h1>
+          </header>
 
-        {loading ? (
-          <p className="text-sm text-neutral-500">Cargando invitados...</p>
-        ) : invitados.length === 0 && !error ? (
-          <p className="text-sm text-neutral-500">
-            No hay invitados registrados.
-          </p>
-        ) : (
-          <div className="overflow-x-auto rounded border border-neutral-200">
-            <table className="w-full border-collapse text-left text-sm">
-              <thead className="bg-neutral-50 text-neutral-600">
-                <tr className="border-b border-neutral-200">
-                  <th className="px-4 py-3 font-medium">Nombre</th>
-                  <th className="px-4 py-3 font-medium">Slug</th>
-                  <th className="px-4 py-3 font-medium">Pases</th>
-                  <th className="px-4 py-3 font-medium">Asistencia</th>
-                  <th className="px-4 py-3 font-medium">Mensaje</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-200">
-                {invitados.map((invitado) => (
-                  <tr key={invitado.id} className="hover:bg-neutral-50/70">
-                    <td className="px-4 py-3 font-medium">{invitado.nombre}</td>
-                    <td className="px-4 py-3 font-mono text-xs text-neutral-600">
-                      {invitado.slug}
-                    </td>
-                    <td className="px-4 py-3">{invitado.pases ?? 1}</td>
-                    <td className="px-4 py-3">
-                      {invitado.asistencia ?? "PENDIENTE"}
-                    </td>
-                    <td className="px-4 py-3 text-neutral-600">
-                      {invitado.mensaje ?? "—"}
-                    </td>
+          {error && (
+            <p className="mb-6 border border-navy/25 bg-cream/70 p-3 text-center font-serif text-sm text-navy">
+              {error}
+            </p>
+          )}
+
+          {loading ? (
+            <p className="py-8 text-center font-serif text-sm tracking-[0.08em] text-navy-soft">
+              Cargando invitados...
+            </p>
+          ) : invitados.length === 0 && !error ? (
+            <p className="py-8 text-center font-serif text-sm tracking-[0.08em] text-navy-soft">
+              No hay invitados registrados.
+            </p>
+          ) : (
+            <div className="overflow-x-auto border border-gold/55 bg-ivory/80">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead className="border-b border-gold/55 bg-cream/65 font-serif text-xs uppercase tracking-[0.15em] text-navy-soft">
+                  <tr>
+                    <th className="px-4 py-3.5 font-medium">Nombre</th>
+                    <th className="px-4 py-3.5 font-medium">Slug</th>
+                    <th className="px-4 py-3.5 font-medium">Pases</th>
+                    <th className="px-4 py-3.5 font-medium">Asistencia</th>
+                    <th className="px-4 py-3.5 font-medium">Mensaje</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+                </thead>
+                <tbody className="divide-y divide-gold-light/45">
+                  {invitados.map((invitado) => {
+                    const status = invitado.asistencia ?? "PENDIENTE";
+                    return (
+                      <tr
+                        key={invitado.id}
+                        className="transition-colors hover:bg-cream/45"
+                      >
+                        <td className="px-4 py-3 font-serif text-base font-medium text-navy">
+                          {invitado.nombre}
+                        </td>
+                        <td className="px-4 py-3 font-mono text-xs text-navy-soft/80">
+                          {invitado.slug}
+                        </td>
+                        <td className="px-4 py-3 font-serif text-base tabular-nums text-navy">
+                          {invitado.pases ?? 1}
+                        </td>
+                        <td className="px-4 py-3 font-serif text-xs uppercase tracking-[0.14em] text-navy-soft">
+                          {status}
+                        </td>
+                        <td className="px-4 py-3 font-serif text-sm text-navy-soft">
+                          {invitado.mensaje ?? "—"}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </section>
     </main>
   );
 }
