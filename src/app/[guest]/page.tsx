@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { InvitationCanvas } from "@/components/InvitationCanvas";
+import { InvitationEnvelope } from "@/components/InvitationEnvelope";
 import { getGuestBySlug } from "@/data/invitation";
 
 interface GuestPageProps {
@@ -30,5 +31,9 @@ export async function generateMetadata({
 export default async function GuestPage({ params }: GuestPageProps) {
   await params;
 
-  return <InvitationCanvas />;
+  return (
+    <InvitationEnvelope>
+      <InvitationCanvas />
+    </InvitationEnvelope>
+  );
 }
