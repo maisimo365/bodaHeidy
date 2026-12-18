@@ -1,5 +1,6 @@
 "use client";
 
+import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface Invitado {
@@ -204,9 +205,15 @@ export default function AdminPanelPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="border border-gold bg-navy px-4 py-1.5 font-serif text-xs uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-navy-deep disabled:opacity-50"
+                  className="inline-flex items-center gap-2 border border-gold bg-navy px-4 py-1.5 font-serif text-xs uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-navy-deep disabled:opacity-50"
                 >
-                  {saving ? "Guardando..." : "Guardar"}
+                  {saving && (
+                    <Loader2
+                      className="h-3.5 w-3.5 animate-spin"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{saving ? "Guardando..." : "Guardar"}</span>
                 </button>
               </div>
             </form>
@@ -219,9 +226,15 @@ export default function AdminPanelPage() {
           )}
 
           {loading ? (
-            <p className="py-8 text-center font-serif text-sm tracking-[0.08em] text-navy-soft">
-              Cargando invitados...
-            </p>
+            <div className="flex flex-col items-center justify-center gap-3 py-10">
+              <Loader2
+                className="h-7 w-7 animate-spin text-gold-warm"
+                aria-hidden="true"
+              />
+              <p className="font-serif text-sm tracking-[0.08em] text-navy-soft">
+                Cargando invitados...
+              </p>
+            </div>
           ) : invitados.length === 0 && !error ? (
             <p className="py-8 text-center font-serif text-sm tracking-[0.08em] text-navy-soft">
               No hay invitados registrados.
@@ -231,19 +244,23 @@ export default function AdminPanelPage() {
               <table className="w-full border-collapse text-left text-sm">
                 <thead className="border-b border-gold/55 bg-cream/65 font-serif text-xs uppercase tracking-[0.15em] text-navy-soft">
                   <tr>
+                    <th className="w-12 px-4 py-3.5 font-medium">#</th>
                     <th className="px-4 py-3.5 font-medium">Nombre</th>
                     <th className="px-4 py-3.5 font-medium">Pases</th>
                     <th className="px-4 py-3.5 font-medium">Asistencia</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gold-light/45">
-                  {invitados.map((invitado) => {
+                  {invitados.map((invitado, index) => {
                     const status = invitado.asistencia ?? "PENDIENTE";
                     return (
                       <tr
                         key={invitado.id}
                         className="transition-colors hover:bg-cream/45"
                       >
+                        <td className="px-4 py-3 font-serif text-sm tabular-nums text-navy-soft/80">
+                          {index + 1}
+                        </td>
                         <td className="px-4 py-3 font-serif text-base font-medium text-navy">
                           {invitado.nombre}
                         </td>
