@@ -1,5 +1,6 @@
 import { ExternalLink, MapPin } from "lucide-react";
 import Image from "next/image";
+import { RsvpSection } from "./RsvpSection";
 import { WeddingCountdown } from "./WeddingCountdown";
 
 const LOCATIONS = [
@@ -22,13 +23,17 @@ const LOCATIONS = [
 ] as const;
 
 interface InvitationCanvasProps {
+  slug?: string;
   guestName?: string;
   passes?: number;
+  initialAttendance?: string | null;
 }
 
 export function InvitationCanvas({
+  slug,
   guestName,
   passes,
+  initialAttendance,
 }: InvitationCanvasProps = {}) {
   return (
     <main className="relative flex min-h-dvh items-center justify-center overflow-x-hidden bg-ivory p-4 text-navy sm:p-8">
@@ -265,6 +270,14 @@ export function InvitationCanvas({
               </div>
             ))}
           </section>
+
+          {slug && guestName && (
+            <RsvpSection
+              slug={slug}
+              passes={passes}
+              initialAttendance={initialAttendance}
+            />
+          )}
         </div>
       </section>
     </main>

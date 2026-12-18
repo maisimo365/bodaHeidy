@@ -45,7 +45,12 @@ export default async function GuestPage({ params }: GuestPageProps) {
 
   return (
     <InvitationEnvelope guestName={guestName} passes={passes}>
-      <InvitationCanvas guestName={guestName} passes={passes} />
+      <InvitationCanvas
+        slug={invitado?.slug}
+        guestName={guestName}
+        passes={passes}
+        initialAttendance={invitado?.asistencia}
+      />
     </InvitationEnvelope>
   );
 }
