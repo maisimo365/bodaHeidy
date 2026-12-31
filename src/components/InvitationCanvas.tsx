@@ -1,5 +1,6 @@
 import { ExternalLink, MapPin } from "lucide-react";
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { RsvpSection } from "./RsvpSection";
 import { WeddingCountdown } from "./WeddingCountdown";
 
@@ -8,6 +9,7 @@ const LOCATIONS = [
     id: "ceremonia",
     label: "Ceremonia",
     venue: 'Iglesia de Dios Reformada "Arocagua"',
+    time: "10:30",
     mapsUrl: "https://maps.app.goo.gl/oujz2XyNQAdCnK3p6",
     embedUrl:
       "https://www.google.com/maps?q=-17.376187,-66.1070873&z=16&output=embed",
@@ -16,6 +18,7 @@ const LOCATIONS = [
     id: "recepcion",
     label: "Recepción",
     venue: "Hacienda Emma - Salón de Eventos",
+    time: "15:30",
     mapsUrl: "https://maps.app.goo.gl/ydVAjsmFFu4hZBJZ9",
     embedUrl:
       "https://www.google.com/maps?q=-17.3550541,-66.2126147&z=16&output=embed",
@@ -29,6 +32,77 @@ interface InvitationCanvasProps {
   initialAttendance?: string | null;
 }
 
+interface InvitationCardProps {
+  children: ReactNode;
+  ariaLabel?: string;
+}
+
+/** Tarjeta de invitación con marco dorado doble, flores en esquinas y fondo acuarela. */
+function InvitationCard({ children, ariaLabel }: InvitationCardProps) {
+  return (
+    <section
+      aria-label={ariaLabel}
+      className="relative w-full max-w-2xl @container bg-ivory/95 shadow-[0_20px_60px_-20px_rgba(15,38,71,0.18)]"
+    >
+      {/* Mesa principal de xd.vectorcraft. Las esquinas escalan con el ancho. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 text-gold">
+        <svg
+          viewBox="0 0 368.5 46"
+          className="absolute top-0 w-full"
+          fill="none"
+          stroke="currentColor"
+        >
+          <path d="M79.46 19.84H331.65C331.65 29.24 339.27 36.85 348.66 36.85V46" />
+          <path opacity=".7" d="M176.77 15.59H315.66 M338.41 27.44C341.43 31.51 345.23 32.6 350.07 32.6 M352.91 45.32V46" />
+        </svg>
+        <svg
+          viewBox="0 475 368.5 35.24"
+          className="absolute bottom-0 w-full"
+          fill="none"
+          stroke="currentColor"
+        >
+          <path d="M196.67 488.46H35.59C35.59 481.71 30.22 476.24 23.61 476.24V475" />
+          <path opacity=".7" d="M186.14 493.72H32.6V492.71 M30.51 487.93C29.75 483.78 25.42 480.6 20.19 480.6H16.71V475" />
+        </svg>
+        {/* Una unidad del dibujo equivale a 100 / 368.5 unidades cqw. */}
+        <span className="absolute top-[12.48cqw] right-[5.25%] bottom-[50.41%] w-[0.2714%] bg-current" />
+        <span className="absolute top-[12.48cqw] right-[4.095%] bottom-[50.41%] w-[0.2714%] bg-gradient-to-b from-gold/70 to-transparent" />
+        <span className="absolute top-[44.43%] bottom-[9.55cqw] left-[6.27%] w-[0.2714%] bg-current" />
+        <span className="absolute top-[47.49%] bottom-[9.55cqw] left-[4.4%] w-[0.2714%] bg-gradient-to-t from-gold/70 to-transparent" />
+      </div>
+      <Image
+        src="/flores-corner.png"
+        alt=""
+        width={369}
+        height={510}
+        aria-hidden="true"
+        priority
+        className="pointer-events-none absolute top-0 left-0 z-20 h-auto w-72 select-none sm:w-[28rem] md:w-[32rem]"
+      />
+      <Image
+        src="/flores-corner.png"
+        alt=""
+        width={369}
+        height={510}
+        aria-hidden="true"
+        priority
+        className="pointer-events-none absolute right-0 bottom-0 z-20 h-auto w-72 rotate-180 select-none sm:w-[28rem] md:w-[32rem]"
+      />
+      <div className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[linear-gradient(180deg,rgba(250,246,235,0.98)_0%,rgba(244,236,218,0.55)_50%,rgba(250,246,235,0.98)_100%)] px-[9%] py-[max(3.625rem,14cqw)] text-center">
+        <Image
+          src="/provisional.webp"
+          alt=""
+          fill
+          aria-hidden="true"
+          priority
+          className="pointer-events-none scale-105 object-cover object-center opacity-15 blur-sm mix-blend-multiply"
+        />
+        {children}
+      </div>
+    </section>
+  );
+}
+
 export function InvitationCanvas({
   slug,
   guestName,
@@ -36,67 +110,14 @@ export function InvitationCanvas({
   initialAttendance,
 }: InvitationCanvasProps = {}) {
   return (
-    <main className="relative flex min-h-dvh items-center justify-center overflow-x-hidden bg-ivory p-4 text-navy sm:p-8">
+    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-x-hidden bg-ivory p-4 text-navy sm:p-8">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(21,44,67,0.08),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(15,38,71,0.08),transparent_42%),radial-gradient(circle_at_center,rgba(241,223,185,0.35),transparent_70%)]"
       />
 
-      {/* Tarjeta de invitación digital con doble frame dorado */}
-      <section className="relative w-full max-w-2xl @container bg-ivory/95 shadow-[0_20px_60px_-20px_rgba(15,38,71,0.18)]">
-        {/* Mesa principal de xd.vectorcraft. Las esquinas escalan con el ancho. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 text-gold">
-          <svg
-            viewBox="0 0 368.5 46"
-            className="absolute top-0 w-full"
-            fill="none"
-            stroke="currentColor"
-          >
-            <path d="M79.46 19.84H331.65C331.65 29.24 339.27 36.85 348.66 36.85V46" />
-            <path opacity=".7" d="M176.77 15.59H315.66 M338.41 27.44C341.43 31.51 345.23 32.6 350.07 32.6 M352.91 45.32V46" />
-          </svg>
-          <svg
-            viewBox="0 475 368.5 35.24"
-            className="absolute bottom-0 w-full"
-            fill="none"
-            stroke="currentColor"
-          >
-            <path d="M196.67 488.46H35.59C35.59 481.71 30.22 476.24 23.61 476.24V475" />
-            <path opacity=".7" d="M186.14 493.72H32.6V492.71 M30.51 487.93C29.75 483.78 25.42 480.6 20.19 480.6H16.71V475" />
-          </svg>
-          {/* Una unidad del dibujo equivale a 100 / 368.5 unidades cqw. */}
-          <span className="absolute top-[12.48cqw] right-[5.25%] bottom-[50.41%] w-[0.2714%] bg-current" />
-          <span className="absolute top-[12.48cqw] right-[4.095%] bottom-[50.41%] w-[0.2714%] bg-gradient-to-b from-gold/70 to-transparent" />
-          <span className="absolute top-[44.43%] bottom-[9.55cqw] left-[6.27%] w-[0.2714%] bg-current" />
-          <span className="absolute top-[47.49%] bottom-[9.55cqw] left-[4.4%] w-[0.2714%] bg-gradient-to-t from-gold/70 to-transparent" />
-        </div>
-        <Image
-          src="/flores-corner.png"
-          alt=""
-          width={369}
-          height={510}
-          aria-hidden="true"
-          priority
-          className="pointer-events-none absolute top-0 left-0 z-20 h-auto w-72 select-none sm:w-[28rem] md:w-[32rem]"
-        />
-        <Image
-          src="/flores-corner.png"
-          alt=""
-          width={369}
-          height={510}
-          aria-hidden="true"
-          priority
-          className="pointer-events-none absolute right-0 bottom-0 z-20 h-auto w-72 rotate-180 select-none sm:w-[28rem] md:w-[32rem]"
-        />
-        <div className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[linear-gradient(180deg,rgba(250,246,235,0.98)_0%,rgba(244,236,218,0.55)_50%,rgba(250,246,235,0.98)_100%)] px-[9%] py-[max(3.625rem,14cqw)] text-center">
-          <Image
-            src="/provisional.webp"
-            alt=""
-            fill
-            aria-hidden="true"
-            priority
-            className="pointer-events-none scale-105 object-cover object-center opacity-15 blur-sm mix-blend-multiply"
-          />
+      {/* Tarjeta principal de invitación */}
+      <InvitationCard ariaLabel="Invitación de boda">
 
           <header className="relative z-10 flex max-w-md flex-col items-center">
             {guestName && (
@@ -144,44 +165,33 @@ export function InvitationCanvas({
 
           <WeddingCountdown />
 
-          <blockquote className="relative z-10 mt-6 w-full max-w-md text-left font-serif text-[10px] leading-relaxed tracking-[0.04em] text-navy-soft sm:mt-10 sm:text-sm sm:tracking-[0.06em]">
-            <p className="uppercase">
-              Porque la paciencia en el amor completa
+          <blockquote className="relative z-10 mt-6 w-full max-w-md text-center font-serif text-xs leading-relaxed tracking-[0.04em] text-navy-soft sm:mt-10 sm:text-base sm:tracking-[0.06em]">
+            <cite className="block not-italic">Marcos 10:9</cite>
+            <p className="mt-1">
+              Por tanto, lo que Dios juntó,
               <br />
-              nuestra obra y no hace
+              no lo separe el hombre.
             </p>
-            <div className="flex items-baseline justify-between gap-4">
-              <span className="uppercase">Íntegros y firmes</span>
-              <cite className="shrink-0 not-italic">Sant. 1:4</cite>
-            </div>
           </blockquote>
 
           <div
-            aria-label="Sábado 23 de enero de 2027 a las 5:00 PM"
-            className="relative z-10 mt-8 grid w-full max-w-md grid-cols-[1fr_auto_1fr] items-center gap-3 font-serif text-navy-soft sm:mt-12 sm:gap-6"
+            aria-label="Sábado 09 de enero de 2027"
+            className="relative z-10 mt-8 flex w-full max-w-md items-center justify-center gap-5 font-serif text-navy-soft sm:mt-12 sm:gap-8"
           >
             <div className="flex flex-col items-center">
               <span className="h-px w-full bg-gold" aria-hidden="true" />
-              <span className="py-2 text-[11px] uppercase tracking-[0.16em] sm:py-2.5 sm:text-sm sm:tracking-[0.18em]">
+              <span className="px-4 py-2 text-[11px] uppercase tracking-[0.16em] sm:px-6 sm:py-2.5 sm:text-sm sm:tracking-[0.18em]">
                 SABADO
               </span>
               <span className="h-px w-full bg-gold" aria-hidden="true" />
             </div>
 
-            <div className="flex flex-col items-center border-x border-gold px-4 py-0.5 sm:px-7">
+            <div className="flex flex-col items-center border-x border-gold px-5 py-0.5 sm:px-8">
               <span className="text-[11px] tracking-[0.12em] sm:text-sm">Enero</span>
               <span className="my-0.5 text-3xl leading-none text-navy sm:text-5xl">
-                23
+                09
               </span>
               <span className="text-[11px] tracking-[0.15em] sm:text-sm">2027</span>
-            </div>
-
-            <div className="flex flex-col items-center">
-              <span className="h-px w-full bg-gold" aria-hidden="true" />
-              <span className="py-2 text-[11px] tracking-[0.12em] sm:py-2.5 sm:text-sm sm:tracking-[0.14em]">
-                5:00 PM
-              </span>
-              <span className="h-px w-full bg-gold" aria-hidden="true" />
             </div>
           </div>
 
@@ -228,12 +238,11 @@ export function InvitationCanvas({
             </svg>
             <span className="h-px w-10 bg-gold sm:w-14" />
           </div>
+      </InvitationCard>
 
-          {/* Ubicaciones de ceremonia y recepción dentro de la misma tarjeta */}
-          <section
-            aria-label="Ubicaciones del evento"
-            className="relative z-10 mt-8 flex w-full max-w-md flex-col gap-8 text-center sm:mt-10 sm:gap-10"
-          >
+      {/* Sección independiente de ubicaciones y confirmación */}
+      <InvitationCard ariaLabel="Ubicaciones del evento">
+          <div className="relative z-10 flex w-full max-w-md flex-col gap-8 text-center sm:gap-10">
             {LOCATIONS.map((location) => (
               <div key={location.id} className="flex flex-col items-center">
                 <div className="flex items-center gap-2 text-gold-warm">
@@ -246,6 +255,10 @@ export function InvitationCanvas({
                 <h2 className="mt-1.5 font-serif text-lg font-medium tracking-[0.04em] text-navy sm:text-xl">
                   {location.venue}
                 </h2>
+
+                <p className="mt-1 font-serif text-xs uppercase tracking-[0.16em] text-gold-warm sm:text-sm">
+                  Hora: {location.time}
+                </p>
 
                 <div className="mt-4 w-full overflow-hidden border border-gold/55 bg-cream/40 shadow-sm">
                   <iframe
@@ -269,7 +282,7 @@ export function InvitationCanvas({
                 </a>
               </div>
             ))}
-          </section>
+          </div>
 
           {slug && guestName && (
             <RsvpSection
@@ -278,8 +291,47 @@ export function InvitationCanvas({
               initialAttendance={initialAttendance}
             />
           )}
-        </div>
-      </section>
+      </InvitationCard>
+
+      {/* Sección de bendición y detalles de los padres */}
+      <InvitationCard ariaLabel="Bendición y padres de los novios">
+          <p className="relative z-10 font-serif text-[11px] leading-relaxed uppercase tracking-[0.18em] text-navy-soft sm:text-sm sm:tracking-[0.22em]">
+            Con la bendición de Dios
+            <br />
+            y de nuestros padres
+          </p>
+
+          <div className="relative z-10 mt-8 grid w-full max-w-md grid-cols-2 gap-4 text-center font-serif sm:mt-10 sm:gap-8">
+            <div>
+              <h2 className="text-[10px] uppercase tracking-[0.14em] text-gold-warm sm:text-xs sm:tracking-[0.16em]">
+                Padres del novio
+              </h2>
+              <div className="mt-2 space-y-1 text-[11px] leading-snug text-navy-soft sm:mt-2.5 sm:text-sm sm:leading-relaxed">
+                <p>Benedicto Blanco Mamani</p>
+                <p>Emiliana Villca Alarcón</p>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-[10px] uppercase tracking-[0.14em] text-gold-warm sm:text-xs sm:tracking-[0.16em]">
+                Padres de la novia
+              </h2>
+              <div className="mt-2 space-y-1 text-[11px] leading-snug text-navy-soft sm:mt-2.5 sm:text-sm sm:leading-relaxed">
+                <p>
+                  Concepción Edwin Romero
+                  <br />
+                  Donaire
+                </p>
+                <p>Aurelia Menacho Avillo</p>
+              </div>
+            </div>
+          </div>
+
+          <span
+            aria-hidden="true"
+            className="relative z-10 mt-8 h-px w-full max-w-md bg-gold/75 sm:mt-10"
+          />
+      </InvitationCard>
     </main>
   );
 }

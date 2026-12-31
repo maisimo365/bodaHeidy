@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const WEDDING_TARGET_MS = new Date(2027, 0, 23, 17, 0, 0).getTime();
+const WEDDING_TARGET_MS = new Date(2027, 0, 9, 10, 30, 0).getTime();
 
 interface TimeRemaining {
   days: number;
