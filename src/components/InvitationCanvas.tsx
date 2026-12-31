@@ -35,10 +35,15 @@ interface InvitationCanvasProps {
 interface InvitationCardProps {
   children: ReactNode;
   ariaLabel?: string;
+  showFlowers?: boolean;
 }
 
 /** Tarjeta de invitación con marco dorado doble, flores en esquinas y fondo acuarela. */
-function InvitationCard({ children, ariaLabel }: InvitationCardProps) {
+function InvitationCard({
+  children,
+  ariaLabel,
+  showFlowers = true,
+}: InvitationCardProps) {
   return (
     <section
       aria-label={ariaLabel}
@@ -70,24 +75,28 @@ function InvitationCard({ children, ariaLabel }: InvitationCardProps) {
         <span className="absolute top-[44.43%] bottom-[9.55cqw] left-[6.27%] w-[0.2714%] bg-current" />
         <span className="absolute top-[47.49%] bottom-[9.55cqw] left-[4.4%] w-[0.2714%] bg-gradient-to-t from-gold/70 to-transparent" />
       </div>
-      <Image
-        src="/flores-corner.png"
-        alt=""
-        width={369}
-        height={510}
-        aria-hidden="true"
-        priority
-        className="pointer-events-none absolute top-0 left-0 z-20 h-auto w-72 select-none sm:w-[28rem] md:w-[32rem]"
-      />
-      <Image
-        src="/flores-corner.png"
-        alt=""
-        width={369}
-        height={510}
-        aria-hidden="true"
-        priority
-        className="pointer-events-none absolute right-0 bottom-0 z-20 h-auto w-72 rotate-180 select-none sm:w-[28rem] md:w-[32rem]"
-      />
+      {showFlowers && (
+        <>
+          <Image
+            src="/flores-corner.png"
+            alt=""
+            width={369}
+            height={510}
+            aria-hidden="true"
+            priority
+            className="pointer-events-none absolute top-0 left-0 z-20 h-auto w-72 select-none sm:w-[28rem] md:w-[32rem]"
+          />
+          <Image
+            src="/flores-corner.png"
+            alt=""
+            width={369}
+            height={510}
+            aria-hidden="true"
+            priority
+            className="pointer-events-none absolute right-0 bottom-0 z-20 h-auto w-72 rotate-180 select-none sm:w-[28rem] md:w-[32rem]"
+          />
+        </>
+      )}
       <div className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[linear-gradient(180deg,rgba(250,246,235,0.98)_0%,rgba(244,236,218,0.55)_50%,rgba(250,246,235,0.98)_100%)] px-[9%] py-[max(3.625rem,14cqw)] text-center">
         <Image
           src="/provisional.webp"
@@ -241,7 +250,7 @@ export function InvitationCanvas({
       </InvitationCard>
 
       {/* Sección independiente de ubicaciones y confirmación */}
-      <InvitationCard ariaLabel="Ubicaciones del evento">
+      <InvitationCard ariaLabel="Ubicaciones del evento" showFlowers={false}>
           <div className="relative z-10 flex w-full max-w-md flex-col gap-8 text-center sm:gap-10">
             {LOCATIONS.map((location) => (
               <div key={location.id} className="flex flex-col items-center">
@@ -260,14 +269,15 @@ export function InvitationCanvas({
                   Hora: {location.time}
                 </p>
 
-                <div className="mt-4 w-full overflow-hidden border border-gold/55 bg-cream/40 shadow-sm">
+                <div className="relative mt-4 h-52 w-full overflow-hidden border border-gold/55 bg-cream/40 shadow-sm sm:h-60">
                   <iframe
                     title={`Mapa de ${location.label} - ${location.venue}`}
                     src={location.embedUrl}
-                    loading="lazy"
+                    width="100%"
+                    height="100%"
                     referrerPolicy="no-referrer-when-downgrade"
                     allowFullScreen
-                    className="h-52 w-full border-0 sm:h-60"
+                    className="absolute inset-0 block h-full w-full border-0"
                   />
                 </div>
 
